@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>RiderHub | Kinetic OS</title>
+  <script>
+    // Initialize theme instantly to prevent Flash of Unstyled Content (FOUC)
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  
+  <!-- Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "var(--bg-color-surface)",
+            "error-container": "var(--color-error-container)",
+            "surface-tint": "var(--color-outline)",
+            "on-tertiary-container": "var(--color-on-tertiary-container)",
+            "on-surface-variant": "var(--color-text-on-surface-variant)",
+            "on-secondary-fixed": "var(--color-on-secondary)",
+            "primary": "var(--color-primary)",
+            "inverse-on-surface": "var(--color-inverse-on-surface)",
+            "on-primary": "var(--color-on-primary)",
+            "surface-variant": "var(--bg-color-container-high)",
+            "surface-container-low": "var(--bg-color-container-low)",
+            "on-background": "var(--color-text-on-background)",
+            "tertiary-fixed-dim": "var(--color-tertiary)",
+            "primary-fixed-dim": "var(--color-primary)",
+            "surface-dim": "var(--bg-color-surface-dim)",
+            "secondary": "var(--color-secondary)",
+            "error": "var(--color-error)",
+            "secondary-container": "var(--color-secondary-container)",
+            "inverse-primary": "var(--color-inverse-primary)",
+            "secondary-fixed": "var(--color-secondary)",
+            "secondary-fixed-dim": "var(--color-secondary)",
+            "tertiary": "var(--color-tertiary)",
+            "tertiary-fixed": "var(--color-tertiary)",
+            "surface-container": "var(--bg-color-container)",
+            "surface-container-high": "var(--bg-color-container-high)",
+            "surface-container-lowest": "var(--bg-color-container-lowest)",
+            "tertiary-container": "var(--color-tertiary-container)",
+            "on-error": "var(--color-on-error)",
+            "outline": "var(--color-outline)",
+            "on-primary-fixed-variant": "var(--color-on-primary)",
+            "outline-variant": "var(--color-outline-variant)",
+            "surface-bright": "var(--bg-color-surface-bright)",
+            "on-surface": "var(--color-text-on-surface)",
+            "background": "var(--bg-color-base)",
+            "on-tertiary-fixed-variant": "var(--color-on-tertiary-container)",
+            "on-primary-fixed": "var(--color-on-primary)",
+            "on-error-container": "var(--color-on-error-container)",
+            "on-secondary-fixed-variant": "var(--color-on-secondary)",
+            "surface-container-highest": "var(--bg-color-container-highest)",
+            "on-tertiary": "var(--color-on-tertiary)",
+            "on-tertiary-fixed": "var(--color-on-tertiary)",
+            "primary-container": "var(--color-primary-container)",
+            "on-secondary": "var(--color-on-secondary)",
+            "primary-fixed": "var(--color-primary)",
+            "inverse-surface": "var(--color-inverse-surface)",
+            "on-secondary-container": "var(--color-on-secondary-container)",
+            "on-primary-container": "var(--color-on-primary-container)"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-mobile": "16px",
+            "unit": "4px",
+            "margin-desktop": "48px",
+            "gutter": "24px",
+            "container-max": "1440px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Lora", "ui-serif", "Georgia", "Cambria", '"Times New Roman"', "Times", "serif"],
+            "headline-lg-mobile": ["Lora", "ui-serif", "Georgia", "Cambria", '"Times New Roman"', "Times", "serif"],
+            "body-md": ["Lora", "ui-serif", "Georgia", "Cambria", '"Times New Roman"', "Times", "serif"],
+            "label-caps": ["Lora", "ui-serif", "Georgia", "Cambria", '"Times New Roman"', "Times", "serif"],
+            "data-metric": ["Lora", "ui-serif", "Georgia", "Cambria", '"Times New Roman"', "Times", "serif"],
+            "display-lg": ["Lora", "ui-serif", "Georgia", "Cambria", '"Times New Roman"', "Times", "serif"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+            "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "500"}],
+            "data-metric": ["24px", {"lineHeight": "1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+            "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+
+  <!-- Global Application CSS -->
+  <style>
+    :root {
+      /* White & Blue Theme - Light Mode (Default) */
+      --bg-color-base: #f4f7fa;             /* Light gray-blue background */
+      --bg-color-surface: #ffffff;          /* White cards */
+      --bg-color-surface-dim: #eef2f6;      /* Slightly darker background */
+      --bg-color-surface-bright: #ffffff;
+      
+      --bg-color-container-lowest: #e2e8f0; /* Very light blue-gray container */
+      --bg-color-container-low: #f8fafc;
+      --bg-color-container: #ffffff;
+      --bg-color-container-high: #f1f5f9;
+      --bg-color-container-highest: #cbd5e1;
+      
+      --color-primary: #1e40af;             /* Royal blue */
+      --color-on-primary: #ffffff;          /* White text on primary buttons */
+      --color-primary-container: #dbeafe;   /* Light blue container */
+      --color-on-primary-container: #1e40af;
+      
+      --color-secondary: #2563eb;           /* Bright blue */
+      --color-on-secondary: #ffffff;
+      --color-secondary-container: #eff6ff;
+      --color-on-secondary-container: #1e40af;
+      
+      --color-tertiary: #3b82f6;            /* Accent blue */
+      --color-on-tertiary: #ffffff;
+      --color-tertiary-container: #eff6ff;
+      --color-on-tertiary-container: #2563eb;
+      
+      --color-outline: #94a3b8;             /* Slate-400 */
+      --color-outline-variant: #cbd5e1;     /* Slate-300 */
+      
+      --color-text-on-background: #0f172a;  /* Slate-900 */
+      --color-text-on-surface: #0f172a;     /* Slate-900 */
+      --color-text-on-surface-variant: #334155; /* Slate-700 */
+      
+      --color-inverse-surface: #0f172a;
+      --color-inverse-on-surface: #f8fafc;
+      --color-inverse-primary: #60a5fa;
+
+      --color-error: #dc2626;               /* Red */
+      --color-on-error: #ffffff;
+      --color-error-container: #fee2e2;
+      --color-on-error-container: #991b1b;
+      
+      --glass-bg: rgba(255, 255, 255, 0.85);
+      --glass-border: rgba(37, 99, 235, 0.15); /* Light blue border */
+      
+      --grid-overlay-opacity: 0.05;
+      --grid-line-color: rgba(37, 99, 235, 0.1);
+      --carbon-texture-bg: #f4f7fa;
+      --carbon-dot-color: rgba(37, 99, 235, 0.04);
+    }
+
+    .dark {
+      /* Black & Silver Theme - Dark Mode */
+      --bg-color-base: #000000;             /* Black background */
+      --bg-color-surface: #0f0f0f;          /* Very dark gray surface */
+      --bg-color-surface-dim: #050505;      /* Dark dim background */
+      --bg-color-surface-bright: #1c1c1c;   /* Slightly lighter dark gray */
+      
+      --bg-color-container-lowest: #020202; /* Deepest black container */
+      --bg-color-container-low: #080808;
+      --bg-color-container: #0f0f0f;
+      --bg-color-container-high: #1c1c1c;
+      --bg-color-container-highest: #2d2d2d;
+      
+      --color-primary: #e5e5e5;             /* Silver */
+      --color-on-primary: #0a0a0a;          /* Black text on silver button */
+      --color-primary-container: #262626;   /* Dark gray container */
+      --color-on-primary-container: #f5f5f5;/* Light silver/white text on dark container */
+      
+      --color-secondary: #a3a3a3;           /* Silver gray */
+      --color-on-secondary: #0a0a0a;
+      --color-secondary-container: #1c1c1c;
+      --color-on-secondary-container: #e5e5e5;
+      
+      --color-tertiary: #d4d4d4;            /* Cool silver-white */
+      --color-on-tertiary: #0a0a0a;
+      --color-tertiary-container: #262626;
+      --color-on-tertiary-container: #f5f5f5;
+      
+      --color-outline: #737373;             /* Mid gray */
+      --color-outline-variant: #404040;     /* Dark gray border */
+      
+      --color-text-on-background: #f5f5f5;  /* Silver-white text */
+      --color-text-on-surface: #f5f5f5;     /* Silver-white text */
+      --color-text-on-surface-variant: #a3a3a3; /* Silver-gray secondary text */
+      
+      --color-inverse-surface: #f5f5f5;
+      --color-inverse-on-surface: #0a0a0a;
+      --color-inverse-primary: #171717;
+
+      --color-error: #ef4444;               /* Bright Red */
+      --color-on-error: #7f1d1d;
+      --color-error-container: #450a0a;
+      --color-on-error-container: #fca5a5;
+      
+      --glass-bg: rgba(15, 15, 15, 0.85);
+      --glass-border: rgba(229, 229, 229, 0.15); /* Silver border */
+      
+      --grid-overlay-opacity: 0.1;
+      --grid-line-color: rgba(229, 229, 229, 0.03);
+      --carbon-texture-bg: #000000;
+      --carbon-dot-color: rgba(229, 229, 229, 0.02);
+    }
+
+    body {
+      background-color: var(--bg-color-base);
+      color: var(--color-text-on-background);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    
+    .grid-overlay {
+      background-image: linear-gradient(var(--grid-line-color) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--grid-line-color) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: var(--grid-overlay-opacity);
+      transition: opacity 0.3s ease, background-image 0.3s ease;
+    }
+    
+    .carbon-texture {
+      background-color: var(--carbon-texture-bg);
+      background-image: 
+        radial-gradient(circle at 2px 2px, var(--carbon-dot-color) 1px, transparent 0);
+      background-size: 24px 24px;
+      transition: background-color 0.3s ease;
+    }
+    
+    .glass-card, .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid var(--glass-border);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+    
+    .specular-highlight {
+      position: relative;
+    }
+    .specular-highlight::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-outline-variant), transparent);
+      pointer-events: none;
+    }
+    
+    .glow-pulse {
+      box-shadow: 0 0 15px var(--glass-border);
+      animation: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 15px var(--glass-border); }
+      50% { opacity: 0.85; box-shadow: 0 0 25px var(--color-primary); }
+    }
+    
+    .pulse-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+      box-shadow: 0 0 10px var(--color-primary);
+    }
+    
+    .pulse-red {
+      animation: pulse-red-key 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse-red-key {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .75; transform: scale(1.01); }
+    }
+    
+    @keyframes dash {
+      to { stroke-dashoffset: 0; }
+    }
+    
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    
+    /* Smooth transitions */
+    #app-viewport {
+      animation: fadeIn 0.35s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-color-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-outline-variant);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-outline);
+    }
+
+    /* Cybersecurity/Cyberpunk theme animations */
+    @keyframes cyber-glitch {
+      0% { text-shadow: 1px 1px 0px rgba(37, 99, 235, 0.5), -1px -1px 0px rgba(229, 229, 229, 0.3); }
+      20% { text-shadow: -1px 1px 0px rgba(37, 99, 235, 0.5), 1px -1px 0px rgba(229, 229, 229, 0.3); }
+      40% { text-shadow: 1px -1px 0px rgba(37, 99, 235, 0.5), -1px 1px 0px rgba(229, 229, 229, 0.3); }
+      60% { text-shadow: -1px -1px 0px rgba(37, 99, 235, 0.5), 1px 1px 0px rgba(229, 229, 229, 0.3); }
+      80% { text-shadow: 1px 1px 0px rgba(37, 99, 235, 0.5), -1px -1px 0px rgba(229, 229, 229, 0.3); }
+      100% { text-shadow: none; }
+    }
+
+    .terminal-boot {
+      animation: cyber-glitch 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes scan-line-move {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+
+    .cyber-scanline {
+      position: relative;
+      overflow: hidden;
+    }
+    .cyber-scanline::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(180deg, transparent, var(--color-primary), transparent);
+      opacity: 0.3;
+      pointer-events: none;
+      animation: scan-line-move 6s linear infinite;
+    }
+
+    @keyframes laser-beam {
+      0% { top: 0%; opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+
+    .cyber-scanner {
+      position: relative;
+      overflow: hidden;
+    }
+    .cyber-scanner::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #3b82f6;
+      box-shadow: 0 0 8px #3b82f6, 0 0 12px #2563eb;
+      pointer-events: none;
+      animation: laser-beam 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .card-cyber-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-cyber-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.15), 0 8px 10px -6px rgba(37, 99, 235, 0.15);
+      border-color: rgba(37, 99, 235, 0.3);
+    }
+
+    /* Toast system */
+    .toast-notification {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      animation: toast-slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    
+    @keyframes toast-slide-in {
+      from { transform: translateX(120%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .toast-slide-out {
+      animation: toast-slide-out-key 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+    }
+
+    @keyframes toast-slide-out-key {
+      from { transform: translateX(0); opacity: 1; }
+      to { transform: translateX(120%); opacity: 0; }
+    }
+
+    /* Page load transition */
+    .view-transition-fade {
+      animation: view-fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes view-fade-in {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Counter animation micro-scale */
+    .counter-value {
+      transition: transform 0.1s ease-out;
+    }
+    .counter-scale-up {
+      transform: scale(1.05);
+      text-shadow: 0 0 10px var(--color-primary);
+    }
+  </style>
+</head>
+<body class="font-body-md selection:bg-primary selection:text-background overflow-x-hidden relative min-h-screen flex flex-col carbon-texture">
+  <!-- Toast alert container -->
+  <div id="toast-container" class="fixed top-6 right-6 z-[200] flex flex-col gap-3 pointer-events-none"></div>
+  
+  <!-- Global Ambient Background Elements -->
+  <div class="fixed inset-0 grid-overlay pointer-events-none z-0"></div>
+  <div class="fixed inset-0 bg-gradient-to-b from-surface-dim/40 via-transparent to-surface-dim pointer-events-none z-0"></div>
+
+  <!-- Global persistent Header (TopAppBar) -->
+  <header id="app-header" class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-transparent backdrop-blur-xl border-b border-white/10 hidden">
+    <div class="flex items-center gap-4">
+      <div class="font-headline-lg text-primary tracking-tighter cursor-pointer text-xl md:text-2xl" onclick="window.location.hash = '#/dashboard'">
+        RIDERHUB
+      </div>
+    </div>
+    
+    <div class="flex items-center gap-4">
+      <!-- Join Trip Button -->
+      <button id="nav-btn-join" class="px-4 py-1.5 rounded-full bg-primary text-background font-label-caps text-label-caps shadow-[0_0_10px_rgba(253,253,252,0.2)] active:scale-95 transition-transform duration-150 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[16px]">login</span>
+        <span>JOIN TRIP</span>
+      </button>
+      
+      <div class="flex items-center gap-3">
+        <button id="theme-toggle-btn" class="material-symbols-outlined text-primary cursor-pointer hover:opacity-75 transition-opacity" title="Toggle Theme">light_mode</button>
+        <a href="#/documents" class="material-symbols-outlined text-primary cursor-pointer hover:opacity-75 transition-opacity" title="Documents" id="header-documents-btn">id_card</a>
+        <button class="material-symbols-outlined text-primary cursor-pointer hover:opacity-75 transition-opacity" title="Settings" id="header-settings-btn" onclick="toggleSettingsDrawer()">settings</button>
+        <a href="#/networks" class="material-symbols-outlined text-primary cursor-pointer hover:opacity-75 transition-opacity" title="Network Systems" id="header-networks-btn">wifi</a>
+        <a href="#/garage" onclick="window.viewingRiderId = null;" class="w-8 h-8 rounded-full border border-primary/20 overflow-hidden flex items-center justify-center hover:opacity-85 transition-opacity" id="header-profile-btn" title="View Profile">
+          <img id="header-profile-pic" class="w-full h-full object-cover bg-white/5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzCZNBYEhYyKlyfM4BkMqtt-QWklMqzWkEGLaGB4-IvcS2T8GAc48br_zfL225c5cNySsQRFm7zE2iOuwmv3VT0vaJY1a61qxFjGi2wfiI8I_5TzFGgwOSe24MK_EvoD2lelyujVOJFj4ZZeot21XTDFuTX_WQhuQ4RAwrpzKy6yQFxr4HV6gLuvFUdmikZqDqYCB-fiZB2dD3pj2osWzsO7L410_wRmt7iY55Q0ck36gaxl7qfrwpZ2ATqHsl_DtIZC_axRxjpL7q"/>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Running Slogan Ticker -->
+  <div id="slogan-ticker" class="fixed top-16 left-0 right-0 h-6 bg-primary/10 border-b border-primary/20 z-40 flex items-center overflow-hidden backdrop-blur-sm hidden">
+    <marquee class="font-label-caps text-[10px] text-primary tracking-[0.3em] uppercase w-full" scrollamount="5">
+      <span class="opacity-50 mx-4">///</span> LIVE FOR RIDE - RIDES LIFE <span class="opacity-50 mx-4">///</span> LIVE FOR RIDE - RIDES LIFE <span class="opacity-50 mx-4">///</span> LIVE FOR RIDE - RIDES LIFE <span class="opacity-50 mx-4">///</span> LIVE FOR RIDE - RIDES LIFE <span class="opacity-50 mx-4">///</span> LIVE FOR RIDE - RIDES LIFE <span class="opacity-50 mx-4">///</span> LIVE FOR RIDE - RIDES LIFE
+    </marquee>
+  </div>
+
+  <!-- Router viewport for dynamic templates injection -->
+  <div id="app-viewport" class="flex-grow flex flex-col relative z-10 w-full"></div>
+
+  <!-- Global persistent VisionOS floating bottom navigation bar -->
+  <nav id="app-navbar" class="fixed bottom-6 left-1/2 -translate-x-1/2 flex justify-around items-center h-16 w-[92%] max-w-md bg-surface/75 backdrop-blur-3xl border border-white/15 rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.65)] z-50 hidden">
+    <!-- home -->
+    <a href="#/dashboard" class="nav-item flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-opacity" data-route="dashboard">
+      <span class="material-symbols-outlined">home</span>
+      <span class="font-label-caps text-[8px] uppercase mt-1">Home</span>
+    </a>
+    <!-- ride -->
+    <a href="#/rides" class="nav-item flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-opacity" data-route="rides">
+      <span class="material-symbols-outlined">directions_bike</span>
+      <span class="font-label-caps text-[8px] uppercase mt-1">Ride</span>
+    </a>
+
+    <!-- comms / team -->
+    <a href="#/team" class="nav-item flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-opacity" data-route="team">
+      <span class="material-symbols-outlined">group</span>
+      <span class="font-label-caps text-[8px] uppercase mt-1">Connect</span>
+    </a>
+    <!-- networks -->
+    <a href="#/networks" class="nav-item flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-opacity" data-route="networks">
+      <span class="material-symbols-outlined">wifi</span>
+      <span class="font-label-caps text-[8px] uppercase mt-1">Networks</span>
+    </a>
+    <!-- vault -->
+    <a href="#/vault" class="nav-item flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-opacity" data-route="vault">
+      <span class="material-symbols-outlined">payments</span>
+      <span class="font-label-caps text-[8px] uppercase mt-1">Vault</span>
+    </a>
+    <!-- reviews -->
+    <a href="#/reviews" class="nav-item flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-opacity" data-route="reviews">
+      <span class="material-symbols-outlined">explore</span>
+      <span class="font-label-caps text-[8px] uppercase mt-1">Intel</span>
+    </a>
+    <!-- passport -->
+    <button id="nav-btn-passport-bar" class="nav-item flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 outline-none p-0 cursor-pointer" data-route="passport">
+      <span class="material-symbols-outlined">badge</span>
+      <span class="font-label-caps text-[8px] uppercase mt-1">Passport</span>
+    </button>
+    <!-- create trip -->
+    <button id="nav-btn-create-bar" class="nav-item flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-opacity bg-transparent border-0 outline-none p-0 cursor-pointer" data-route="create-trip">
+      <span class="material-symbols-outlined">add_circle</span>
+      <span class="font-label-caps text-[8px] uppercase mt-1">Create Trip</span>
+    </button>
+
+  </nav>
+
+  <!-- Create Trip Modal -->
+  <div id="create-trip-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md hidden">
+    <div class="w-full max-w-lg glass-panel p-8 rounded-xl relative overflow-hidden text-left shadow-2xl">
+      <!-- Specular Highlight -->
+      <div class="absolute inset-0 pointer-events-none specular-highlight rounded-xl"></div>
+      
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="font-headline-lg text-primary text-xl">Create New Trip</h3>
+        <button id="modal-close-create" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">close</button>
+      </div>
+      
+      <form id="create-trip-form" class="space-y-4" onsubmit="return false">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Trip Name</label>
+            <input id="trip-input-name" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" placeholder="E.g. Stelvio High Pass Adventure" required/>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Location Name</label>
+            <input id="trip-input-location" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" placeholder="E.g. Milan to Stelvio Pass" required/>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Distance (KM)</label>
+            <input id="trip-input-distance" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="number" placeholder="1240" required/>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Fleet (Riders)</label>
+            <input id="trip-input-fleet" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="number" placeholder="8" required/>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Google Map Link</label>
+            <input id="trip-input-map-link" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="text" placeholder="https://maps.google.com/... or Stelvio Pass" required/>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Start In (Days)</label>
+            <input id="trip-input-days" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="number" placeholder="2" required/>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Budget (₹)</label>
+            <input id="trip-input-budget" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="number" placeholder="50000" required/>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Stay Location</label>
+            <input id="trip-input-stay" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" placeholder="E.g. Grand Hotel Stelvio" required/>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Start Date</label>
+            <input id="trip-input-date" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="date" required/>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Start Time</label>
+            <input id="trip-input-time" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="time" required/>
+          </div>
+        </div>
+        <button id="modal-submit-create" class="w-full bg-primary text-background font-label-caps text-label-caps py-3 rounded mt-4 hover:scale-[1.02] active:scale-95 transition-transform">
+          Initialize Trip Protocol
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Join Trip Modal -->
+  <div id="join-trip-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md hidden">
+    <div class="w-full max-w-md glass-panel p-8 rounded-xl relative overflow-hidden text-left shadow-2xl">
+      <!-- Specular Highlight -->
+      <div class="absolute inset-0 pointer-events-none specular-highlight rounded-xl"></div>
+      
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="font-headline-lg text-primary text-xl">Join Existing Trip</h3>
+        <button id="modal-close-join" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">close</button>
+      </div>
+      
+      <form id="join-trip-form" class="space-y-4" onsubmit="return false">
+        <div class="space-y-1">
+          <label class="font-label-caps text-[10px] text-outline block">Trip Code</label>
+          <input id="trip-input-code" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-4 rounded font-label-caps text-sm tracking-widest text-center focus:ring-0 focus:border-primary" type="text" placeholder="RH-8829" required/>
+        </div>
+        <button id="modal-submit-join" class="w-full bg-primary text-background font-label-caps text-label-caps py-3 rounded mt-4 hover:scale-[1.02] active:scale-95 transition-transform">
+          Establish Comm Link
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Trip Modal -->
+  <div id="edit-trip-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md hidden">
+    <div class="w-full max-w-lg glass-panel p-8 rounded-xl relative overflow-hidden text-left shadow-2xl">
+      <!-- Specular Highlight -->
+      <div class="absolute inset-0 pointer-events-none specular-highlight rounded-xl"></div>
+      
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h3 class="font-headline-lg text-primary text-xl">Trip Details & Parameters</h3>
+          <p class="font-label-caps text-[9px] text-outline mt-1">All members can modify parameters</p>
+        </div>
+        <button id="modal-close-edit-trip" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">close</button>
+      </div>
+      
+      <form id="edit-trip-form" class="space-y-4" onsubmit="return false">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Trip Name / ID</label>
+            <input id="edit-trip-name" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" required/>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Location Name</label>
+            <input id="edit-trip-location" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" required/>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Distance (KM)</label>
+            <input id="edit-trip-distance" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="number" required/>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Fleet (Riders)</label>
+            <input id="edit-trip-fleet" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="number" required/>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Google Map Link</label>
+            <input id="edit-trip-map-link" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="text" required/>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Start In (Days)</label>
+            <input id="edit-trip-days" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="number" required/>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Budget (₹)</label>
+            <input id="edit-trip-budget" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="number" required/>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Stay Location</label>
+            <input id="edit-trip-stay" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" required/>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Start Date</label>
+            <input id="edit-trip-date" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="date" required/>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Start Time</label>
+            <input id="edit-trip-time" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="time" required/>
+          </div>
+        </div>
+        <button id="modal-submit-edit-trip" class="w-full bg-primary text-background font-label-caps text-label-caps py-3 rounded mt-4 hover:scale-[1.02] active:scale-95 transition-transform font-bold">
+          Update Trip Protocol
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Member Modal -->
+  <div id="add-member-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md hidden">
+    <div class="w-full max-w-md glass-panel p-8 rounded-xl relative overflow-hidden text-left shadow-2xl">
+      <div class="absolute inset-0 pointer-events-none specular-highlight rounded-xl"></div>
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="font-headline-lg text-primary text-xl">Add Team Member</h3>
+        <button id="modal-close-member" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">close</button>
+      </div>
+      <form id="add-member-form" class="space-y-4" onsubmit="return false">
+        <div class="space-y-1">
+          <label class="font-label-caps text-[10px] text-outline block">Rider ID</label>
+          <input id="member-input-name" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" placeholder="RIDER-7734" required/>
+        </div>
+        <div class="space-y-1">
+          <label class="font-label-caps text-[10px] text-outline block">Nick Name</label>
+          <input id="member-input-bike" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" placeholder="GhostRider" required/>
+        </div>
+        <button type="submit" class="w-full bg-primary text-background font-label-caps text-label-caps py-3 rounded mt-4 hover:scale-[1.02] active:scale-95 transition-transform">
+          Authorize Member Pass
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Waypoint Modal -->
+  <div id="add-stop-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md hidden">
+    <div class="w-full max-w-md glass-panel p-8 rounded-xl relative overflow-hidden text-left shadow-2xl">
+      <div class="absolute inset-0 pointer-events-none specular-highlight rounded-xl"></div>
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="font-headline-lg text-primary text-xl">Add Mission Stop</h3>
+        <button id="modal-close-stop" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">close</button>
+      </div>
+      <form id="add-stop-form" class="space-y-4" onsubmit="return false">
+        <div class="space-y-1">
+          <label class="font-label-caps text-[10px] text-outline block">Stop Name</label>
+          <input id="stop-input-name" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" placeholder="Shell V-Power Station" required/>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Arrival Time</label>
+            <input id="stop-input-time" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="text" placeholder="10:30 AM" required/>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Distance From Start</label>
+            <input id="stop-input-distance" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="text" placeholder="15.2 KM" required/>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label class="font-label-caps text-[10px] text-outline block">Description</label>
+          <input id="stop-input-desc" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" placeholder="Fuel refilling & pressure check" required/>
+        </div>
+        <button type="submit" class="w-full bg-primary text-background font-label-caps text-label-caps py-3 rounded mt-4 hover:scale-[1.02] active:scale-95 transition-transform">
+          Inject Waypoint
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="edit-profile-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md hidden">
+    <div class="w-full max-w-md glass-panel p-8 rounded-xl relative overflow-hidden text-left shadow-2xl">
+      <!-- Specular Highlight -->
+      <div class="absolute inset-0 pointer-events-none specular-highlight rounded-xl"></div>
+      
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h3 class="font-headline-lg text-primary text-xl">Edit Operator Profile</h3>
+          <p class="font-label-caps text-[9px] text-outline mt-1">Update operator credentials and details</p>
+        </div>
+        <button id="modal-close-profile" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">close</button>
+      </div>
+      <form id="edit-profile-form" class="space-y-4" onsubmit="return false">
+        <div class="space-y-1">
+          <label class="font-label-caps text-[10px] text-outline block">Name</label>
+          <input id="edit-profile-name" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" required/>
+        </div>
+        <!-- Profile Picture Upload -->
+        <div class="space-y-2">
+          <label class="font-label-caps text-[10px] text-outline block">Profile Picture</label>
+          <div class="flex items-center gap-4">
+            <!-- Live preview circle -->
+            <div class="w-16 h-16 rounded-full border-2 border-outline-variant/40 overflow-hidden flex-shrink-0 bg-surface-container flex items-center justify-center relative group">
+              <img id="edit-profile-pic-preview" src="" alt="Preview" class="w-full h-full object-cover rounded-full hidden"/>
+              <span id="edit-profile-pic-placeholder" class="material-symbols-outlined text-outline text-2xl">person</span>
+            </div>
+            <!-- Upload button -->
+            <div class="flex-1">
+              <label for="edit-profile-pic-file" class="flex items-center gap-2 cursor-pointer w-full bg-surface-container/50 border border-outline-variant/30 text-on-surface-variant hover:text-primary hover:border-primary/50 p-3 rounded font-label-caps text-[10px] tracking-widest transition-all group">
+                <span class="material-symbols-outlined text-[18px]">upload</span>
+                <span id="edit-profile-pic-label">CHOOSE PHOTO</span>
+              </label>
+              <input id="edit-profile-pic-file" type="file" accept="image/*" class="hidden"/>
+              <!-- Hidden field to carry the data URL -->
+              <input id="edit-profile-pic" type="hidden" value=""/>
+              <p class="font-label-caps text-[9px] text-outline mt-1.5">JPG, PNG, WEBP · Max 5 MB</p>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label class="font-label-caps text-[10px] text-outline block">Phone</label>
+          <input id="edit-profile-phone" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" required/>
+        </div>
+        <div class="space-y-1">
+          <label class="font-label-caps text-[10px] text-outline block">Location</label>
+          <input id="edit-profile-location" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" required/>
+        </div>
+        <div class="space-y-1">
+          <label class="font-label-caps text-[10px] text-outline block">About Me</label>
+          <textarea id="edit-profile-about" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary h-24" placeholder="Tell us about yourself..." required></textarea>
+        </div>
+        <button type="submit" class="w-full bg-primary text-background font-label-caps text-label-caps py-3 rounded mt-4 hover:scale-[1.02] active:scale-95 transition-transform font-bold">
+          Save Changes
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Log Service Modal -->
+  <div id="log-service-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md hidden">
+    <div class="w-full max-w-md glass-panel rounded-xl relative overflow-hidden text-left shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="absolute inset-0 pointer-events-none specular-highlight rounded-xl"></div>
+
+      <div class="p-8">
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <h3 class="font-headline-lg text-primary text-xl" id="log-service-modal-title">Log Service</h3>
+            <p class="font-label-caps text-[9px] text-outline mt-1" id="log-service-bike-name">—</p>
+          </div>
+          <button id="modal-close-log-service" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">close</button>
+        </div>
+
+        <!-- Service Log Form -->
+        <form id="log-service-form" class="space-y-4" onsubmit="return false">
+          <!-- Hidden bike id -->
+          <input id="log-service-bike-id" type="hidden" value=""/>
+
+          <!-- Mileage -->
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Current Mileage (KM)</label>
+            <div class="relative">
+              <input id="log-service-mileage" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 pr-14 rounded font-data-metric text-sm focus:ring-0 focus:border-primary" type="number" placeholder="e.g. 12450" min="0"/>
+              <span class="absolute right-3 top-1/2 -translate-y-1/2 font-label-caps text-[10px] text-outline">KM</span>
+            </div>
+          </div>
+
+          <!-- Service Type -->
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Service Type</label>
+            <select id="log-service-type" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary">
+              <option value="Oil Change">Oil Change</option>
+              <option value="Full Service">Full Service</option>
+              <option value="Tire Replacement">Tire Replacement</option>
+              <option value="Chain & Sprocket">Chain & Sprocket</option>
+              <option value="Brake Service">Brake Service</option>
+              <option value="Battery Replacement">Battery Replacement</option>
+              <option value="Air Filter">Air Filter</option>
+              <option value="Spark Plugs">Spark Plugs</option>
+              <option value="Coolant Flush">Coolant Flush</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- Service Date -->
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Service Date</label>
+            <input id="log-service-date" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-label-caps text-xs focus:ring-0 focus:border-primary" type="date"/>
+          </div>
+
+          <!-- Next Service (KM) -->
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Next Service At (KM)</label>
+            <div class="relative">
+              <input id="log-service-next-km" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 pr-14 rounded font-data-metric text-sm focus:ring-0 focus:border-primary" type="number" placeholder="e.g. 17000" min="0"/>
+              <span class="absolute right-3 top-1/2 -translate-y-1/2 font-label-caps text-[10px] text-outline">KM</span>
+            </div>
+          </div>
+
+          <!-- Cost -->
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Service Cost (₹)</label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 font-label-caps text-[10px] text-outline">₹</span>
+              <input id="log-service-cost" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 pl-7 rounded font-data-metric text-sm focus:ring-0 focus:border-primary" type="number" placeholder="0.00" min="0" step="0.01"/>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Service Notes</label>
+            <textarea id="log-service-notes" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary h-20" placeholder="e.g. Used Motul 7100 oil, replaced both tyres..."></textarea>
+          </div>
+
+          <button type="submit" id="log-service-submit-btn" class="w-full bg-primary text-background font-label-caps text-label-caps py-3 rounded mt-2 hover:scale-[1.02] active:scale-95 transition-transform font-bold">
+            Save Service Record
+          </button>
+        </form>
+
+        <!-- Service History -->
+        <div class="mt-6 border-t border-white/10 pt-6">
+          <h4 class="font-label-caps text-[10px] text-outline uppercase tracking-widest mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px]">history</span>
+            Service History
+          </h4>
+          <div id="service-history-list" class="space-y-3">
+            <p class="font-label-caps text-[10px] text-outline/50 text-center py-4">No service records yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Bike Modal -->
+  <div id="add-bike-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md hidden">
+    <div class="w-full max-w-md glass-panel p-8 rounded-xl relative overflow-hidden text-left shadow-2xl">
+      <!-- Specular Highlight -->
+      <div class="absolute inset-0 pointer-events-none specular-highlight rounded-xl"></div>
+      
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h3 class="font-headline-lg text-primary text-xl">Register New Motorcycle</h3>
+          <p class="font-label-caps text-[9px] text-outline mt-1">Add details of the new machine to the garage</p>
+        </div>
+        <button id="modal-close-bike" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">close</button>
+      </div>
+      
+      <form id="add-bike-form" class="space-y-4" onsubmit="return false">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Brand</label>
+            <input id="bike-input-brand" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" placeholder="E.g. Ducati" required/>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Model</label>
+            <input id="bike-input-model" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" placeholder="E.g. Diavel V4" required/>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Year</label>
+            <input id="bike-input-year" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="number" placeholder="2023" required/>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Displacement (CC)</label>
+            <input id="bike-input-cc" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" placeholder="E.g. 1158cc" required/>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Package</label>
+            <input id="bike-input-package" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" placeholder="E.g. CARBON-ED" required/>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-caps text-[10px] text-outline block">Active Mode</label>
+            <input id="bike-input-mode" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" placeholder="E.g. TOURING" required/>
+          </div>
+        </div>
+        <!-- Bike Photo Upload -->
+        <div class="space-y-2">
+          <label class="font-label-caps text-[10px] text-outline block">Bike Photo</label>
+          <div class="flex items-center gap-4">
+            <!-- Live preview thumbnail -->
+            <div class="w-16 h-16 rounded-lg border-2 border-outline-variant/40 overflow-hidden flex-shrink-0 bg-surface-container flex items-center justify-center">
+              <img id="bike-photo-preview" src="" alt="Preview" class="w-full h-full object-cover rounded-lg hidden"/>
+              <span id="bike-photo-placeholder" class="material-symbols-outlined text-outline text-2xl">two_wheeler</span>
+            </div>
+            <!-- Upload button -->
+            <div class="flex-1">
+              <label for="bike-input-photo-file" class="flex items-center gap-2 cursor-pointer w-full bg-surface-container/50 border border-outline-variant/30 text-on-surface-variant hover:text-primary hover:border-primary/50 p-3 rounded font-label-caps text-[10px] tracking-widest transition-all">
+                <span class="material-symbols-outlined text-[18px]">upload</span>
+                <span id="bike-photo-label">CHOOSE PHOTO</span>
+              </label>
+              <input id="bike-input-photo-file" type="file" accept="image/*" class="hidden"/>
+              <!-- Hidden field carries the data URL -->
+              <input id="bike-input-photo" type="hidden" value=""/>
+              <p class="font-label-caps text-[9px] text-outline mt-1.5">JPG, PNG, WEBP · Max 5 MB</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 py-2">
+          <input id="bike-input-primary" class="rounded bg-surface-container border-outline-variant/30 text-primary focus:ring-0" type="checkbox"/>
+          <label class="font-label-caps text-[10px] text-outline cursor-pointer" for="bike-input-primary">SET AS PRIMARY RIDE</label>
+        </div>
+        <button type="submit" class="w-full bg-primary text-background font-label-caps text-label-caps py-3 rounded mt-4 hover:scale-[1.02] active:scale-95 transition-transform font-bold">
+          Register Machine
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rider Passport Modal -->
+  <div id="passport-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md hidden">
+    <div class="w-full max-w-md glass-panel p-8 rounded-xl relative overflow-hidden text-left shadow-2xl">
+      <!-- Specular Highlight -->
+      <div class="absolute inset-0 pointer-events-none specular-highlight rounded-xl"></div>
+      
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h3 class="font-headline-lg text-primary text-xl">Rider Passport</h3>
+          <p class="font-label-caps text-[9px] text-outline mt-1 uppercase tracking-wider">Kinetic OS Security Credential</p>
+        </div>
+        <button id="modal-close-passport" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">close</button>
+      </div>
+
+      <!-- Passport Card layout -->
+      <div class="border border-white/10 rounded-xl p-6 relative bg-gradient-to-br from-white/5 to-transparent flex flex-col gap-6 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
+        <!-- Floating stamp/verified watermark -->
+        <div class="absolute top-4 right-4 flex items-center gap-1.5 bg-primary/10 border border-primary/20 text-primary px-3 py-1 rounded-full text-[9px] font-label-caps tracking-widest uppercase animate-pulse">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+          ACTIVE PILOT
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start text-center sm:text-left">
+          <!-- Passport Picture -->
+          <div class="w-24 h-24 rounded-lg border border-primary/30 p-0.5 overflow-hidden flex-shrink-0 bg-surface-container shadow-[0_0_15px_rgba(253,253,252,0.15)] cyber-scanner">
+            <img id="passport-pic" class="w-full h-full object-cover rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk5B_"/>
+          </div>
+
+          <!-- Passport Info Fields -->
+          <div class="space-y-3 flex-grow">
+            <div>
+              <p id="passport-id-text" class="font-label-caps text-[9px] text-outline tracking-wider">ID: RH-ALEX-8392</p>
+              <h2 id="passport-name" class="font-headline-lg text-primary text-lg mt-0.5">Alex Thorne</h2>
+              <p id="passport-tier" class="font-label-caps text-[10px] text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20 inline-block mt-1 uppercase">Alpha Rider • Pro Tier</p>
+            </div>
+
+            <div class="space-y-1 text-xs font-body-md text-on-surface-variant">
+              <div class="flex justify-between border-b border-white/5 pb-1">
+                <span class="text-outline font-label-caps text-[9px]">MACHINE</span>
+                <span id="passport-bike" class="text-primary font-medium">Ducati Diavel V4 (2023)</span>
+              </div>
+              <div class="flex justify-between border-b border-white/5 pb-1">
+                <span class="text-outline font-label-caps text-[9px]">PHONE</span>
+                <span id="passport-phone" class="text-primary font-medium">+1 (555) 019-2834</span>
+              </div>
+              <div class="flex justify-between border-b border-white/5 pb-1">
+                <span class="text-outline font-label-caps text-[9px]">LOCATION</span>
+                <span id="passport-location" class="text-primary font-medium">Stelvio Pass, Italy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barcode at bottom -->
+        <div class="pt-4 border-t border-white/5 flex flex-col items-center gap-2">
+          <!-- Barcode graphics -->
+          <div class="flex items-center justify-center gap-0.5 w-full h-8 opacity-75">
+            <div class="w-1 h-full bg-primary"></div>
+            <div class="w-0.5 h-full bg-transparent"></div>
+            <div class="w-0.5 h-full bg-primary"></div>
+            <div class="w-1.5 h-full bg-transparent"></div>
+            <div class="w-1 h-full bg-primary"></div>
+            <div class="w-0.5 h-full bg-transparent"></div>
+            <div class="w-2 h-full bg-primary"></div>
+            <div class="w-1 h-full bg-transparent"></div>
+            <div class="w-0.5 h-full bg-primary"></div>
+            <div class="w-1.5 h-full bg-transparent"></div>
+            <div class="w-1 h-full bg-primary"></div>
+            <div class="w-0.5 h-full bg-transparent"></div>
+            <div class="w-0.5 h-full bg-primary"></div>
+            <div class="w-1 h-full bg-transparent"></div>
+            <div class="w-2 h-full bg-primary"></div>
+            <div class="w-0.5 h-full bg-transparent"></div>
+            <div class="w-1 h-full bg-primary"></div>
+            <div class="w-1.5 h-full bg-transparent"></div>
+            <div class="w-1 h-full bg-primary"></div>
+            <div class="w-0.5 h-full bg-transparent"></div>
+            <div class="w-0.5 h-full bg-primary"></div>
+            <div class="w-1 h-full bg-transparent"></div>
+            <div class="w-1.5 h-full bg-primary"></div>
+            <div class="w-0.5 h-full bg-transparent"></div>
+            <div class="w-1 h-full bg-primary"></div>
+            <div class="w-1 h-full bg-transparent"></div>
+            <div class="w-2 h-full bg-primary"></div>
+            <div class="w-0.5 h-full bg-transparent"></div>
+            <div class="w-1 h-full bg-primary"></div>
+          </div>
+          <p id="passport-ref-id" class="font-label-caps text-[8px] text-outline tracking-[0.25em] uppercase">Auth Ref: RH-ALEX-GX901-T</p>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="flex gap-4 mt-6">
+        <button onclick="window.print()" class="flex-1 bg-primary text-background py-2.5 rounded font-label-caps text-label-caps font-bold hover:scale-[1.02] active:scale-95 transition-transform flex items-center justify-center gap-2 text-xs">
+          <span class="material-symbols-outlined text-[16px]">print</span>
+          PRINT PASS
+        </button>
+        <button id="btn-close-passport-modal" class="flex-1 bg-surface-variant/50 text-primary py-2.5 rounded font-label-caps text-label-caps border border-white/5 hover:scale-[1.02] active:scale-95 transition-transform text-xs">
+          CLOSE
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Drawer Overlay -->
+  <div id="settings-drawer-overlay" class="fixed inset-0 z-[150] bg-black/60 backdrop-blur-sm hidden" onclick="closeSettingsDrawer()"></div>
+  
+  <!-- Settings Drawer -->
+  <div id="settings-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] z-[200] glass-panel bg-surface-container-low border-l border-white/10 shadow-2xl flex flex-col overflow-y-auto hidden">
+    <!-- Header -->
+    <div class="p-6 border-b border-white/10 flex justify-between items-center bg-surface-container/50 sticky top-0 z-10 backdrop-blur-md">
+      <div>
+        <span class="font-label-caps text-[9px] text-primary tracking-[0.2em] uppercase opacity-60 block">System Configuration</span>
+        <h2 class="font-display-lg text-primary text-2xl tracking-tighter mt-1">Settings</h2>
+      </div>
+      <button id="settings-drawer-close-btn" class="material-symbols-outlined text-outline hover:text-primary transition-colors text-2xl" onclick="closeSettingsDrawer()">close</button>
+    </div>
+    
+    <!-- Body -->
+    <div class="p-6 space-y-8 flex-1">
+      <!-- Emergency Contacts Editing -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2 border-b border-white/10 pb-2">
+          <span class="material-symbols-outlined text-primary">contact_phone</span>
+          <h2 class="font-headline-lg-mobile text-primary text-sm font-bold uppercase tracking-wider">Emergency Contacts</h2>
+        </div>
+        
+        <form id="drawer-settings-emergency-form" class="space-y-4" onsubmit="return false">
+          <div class="space-y-1">
+            <label class="font-label-caps text-[9px] text-outline block uppercase tracking-wider">Contact Name</label>
+            <input id="drawer-settings-ice-name" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" placeholder="E.g. Elena Thorne" required/>
+          </div>
+          
+          <div class="space-y-1">
+            <label class="font-label-caps text-[9px] text-outline block uppercase tracking-wider">Contact Phone</label>
+            <input id="drawer-settings-ice-phone" class="w-full bg-surface-container/50 border border-outline-variant/30 text-primary p-3 rounded font-body-md text-sm focus:ring-0 focus:border-primary" type="text" placeholder="E.g. +1 (555) 019-3344" required/>
+          </div>
+          
+          <button id="drawer-settings-save-btn" class="w-full bg-primary text-background font-label-caps text-[10px] font-bold py-3 rounded hover:scale-[1.02] active:scale-95 transition-all uppercase tracking-widest mt-2">
+            Save Details
+          </button>
+        </form>
+      </div>
+      
+      <!-- Account / Credentials Section -->
+      <div class="space-y-4 pt-4 border-t border-white/5">
+        <div class="flex items-center gap-2 border-b border-white/10 pb-2">
+          <span class="material-symbols-outlined text-error">logout</span>
+          <h2 class="font-headline-lg-mobile text-error text-sm font-bold uppercase tracking-wider">Session Management</h2>
+        </div>
+        <p class="text-on-surface-variant text-[10px] font-label-caps uppercase leading-relaxed opacity-80">Terminate operator connection and return to identification deck.</p>
+        <button id="drawer-settings-logout-btn" class="w-full bg-transparent border border-error/50 hover:bg-error/10 text-error font-label-caps text-[10px] font-bold py-3 rounded active:scale-95 transition-all uppercase tracking-widest">
+          Logout Operator
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    function toggleSettingsDrawer() {
+      const drawer = document.getElementById('settings-drawer');
+      const overlay = document.getElementById('settings-drawer-overlay');
+      
+      if (drawer.classList.contains('hidden')) {
+        // Open
+        drawer.classList.remove('hidden');
+        overlay.classList.remove('hidden');
+        
+        // Load existing settings
+        try {
+          const stored = localStorage.getItem('emergencyContact');
+          if (stored) {
+            const contact = JSON.parse(stored);
+            document.getElementById('drawer-settings-ice-name').value = contact.name || '';
+            document.getElementById('drawer-settings-ice-phone').value = contact.phone || '';
+          }
+        } catch(e){}
+      } else {
+        closeSettingsDrawer();
+      }
+    }
+    
+    function closeSettingsDrawer() {
+      const drawer = document.getElementById('settings-drawer');
+      const overlay = document.getElementById('settings-drawer-overlay');
+      
+      drawer.classList.add('hidden');
+      overlay.classList.add('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('settings-drawer-close-btn')?.addEventListener('click', closeSettingsDrawer);
+      document.getElementById('settings-drawer-overlay')?.addEventListener('click', closeSettingsDrawer);
+
+      document.getElementById('drawer-settings-save-btn')?.addEventListener('click', () => {
+        const name = document.getElementById('drawer-settings-ice-name').value;
+        const phone = document.getElementById('drawer-settings-ice-phone').value;
+        if(name && phone) {
+          localStorage.setItem('emergencyContact', JSON.stringify({name, phone}));
+          if (window.showToast) {
+            window.showToast('Emergency contact details updated successfully.', 'success');
+          } else {
+            alert('Emergency contact details updated successfully.');
+          }
+          closeSettingsDrawer();
+        }
+      });
+      
+      document.getElementById('drawer-settings-logout-btn')?.addEventListener('click', () => {
+        if(confirm('Are you sure you want to terminate the current session?')) {
+          localStorage.removeItem('userToken');
+          localStorage.removeItem('riderId');
+          window.location.hash = '#/';
+          window.location.reload();
+        }
+      });
+    });
+  </script>
+
+  <!-- Router Bootstrap -->
+  <script type="module" src="/router.js"></script>
+
+
+  <!-- Theme management and event delegation -->
+  <script>
+    function updateToggleIcons() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const iconName = isDark ? 'light_mode' : 'dark_mode';
+      const titleText = isDark ? 'Switch to Light Theme' : 'Switch to Dark Theme';
+      document.querySelectorAll('#theme-toggle-btn, #landing-theme-toggle-btn, #auth-theme-toggle-btn').forEach(btn => {
+        btn.textContent = iconName;
+        btn.title = titleText;
+      });
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      if (isDark) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      updateToggleIcons();
+    }
+
+    // Event delegation for theme toggle buttons
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('#theme-toggle-btn, #landing-theme-toggle-btn, #auth-theme-toggle-btn');
+      if (target) {
+        toggleTheme();
+      }
+    });
+
+    // Make functions globally available
+    window.updateToggleIcons = updateToggleIcons;
+    window.toggleTheme = toggleTheme;
+
+    // Run initial update
+    document.addEventListener('DOMContentLoaded', () => {
+      updateToggleIcons();
+    });
+  </script>
+</body>
+</html>

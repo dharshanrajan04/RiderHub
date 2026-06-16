@@ -1,0 +1,26 @@
+{
+  "name": "riderhub-kinetic-os-companion",
+  "version": "1.0.0",
+  "description": "RiderHub Kinetic OS Companion App",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "node server.js",
+    "seed": "node seed.js",
+    "dev:full": "concurrently \"npm run server\" \"npm run dev\""
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.2",
+    "mysql2": "^3.9.8",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3",
+    "vite": "^5.0.0"
+  }
+}
